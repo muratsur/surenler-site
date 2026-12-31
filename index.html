@@ -450,34 +450,29 @@
       box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.7), var(--shadow-glow);
     }
 
-    .game-media {
-      position: relative;
+    .project-trailer {
+      display: block;
       width: 100%;
-      height: 200px;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      flex-shrink: 0;
+      background: #060a11;
+    }
+
+    .media-trailer {
+      max-width: 840px;
+      margin: 0 auto 36px;
+      border-radius: 16px;
       overflow: hidden;
-      background: #0f141f;
     }
 
-    .game-banner {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .game-card:hover .game-banner {
-      transform: scale(1.05);
-    }
-
-    .game-media-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(10, 13, 20, 0) 40%, rgba(18, 23, 34, 0.95) 100%);
+    .game-card, #media, #studio-reel {
+      scroll-margin-top: 96px;
     }
 
     .game-header {
       padding: 0 26px;
-      margin-top: -42px;
+      margin-top: 20px;
       position: relative;
       z-index: 2;
       display: flex;
@@ -1399,10 +1394,12 @@
 
           <!-- GAME 1: Road Rage: Endless Chase -->
           <article class="game-card" data-category="racing" id="game-road-rage">
-            <div class="game-media">
-              <img src="assets/road-rage-banner.jpg" alt="Road Rage Endless Chase banner artwork" class="game-banner" loading="lazy" width="600" height="315">
-              <div class="game-media-overlay"></div>
-            </div>
+            <video class="project-trailer" aria-label="Road Rage: Endless Chase trailer, 15 seconds"
+                   controls playsinline preload="none" width="1280" height="720"
+                   poster="assets/trailers/road-rage.jpg">
+              <source src="assets/trailers/road-rage.mp4" type="video/mp4">
+              <a href="assets/trailers/road-rage.mp4">Watch the Road Rage: Endless Chase trailer</a>
+            </video>
 
             <div class="game-header">
               <div class="game-icon-frame">
@@ -1468,10 +1465,12 @@
 
           <!-- GAME 2: Idle Merge Empire -->
           <article class="game-card" data-category="idle" id="game-idle-merge">
-            <div class="game-media">
-              <img src="assets/idle-merge-banner.jpg" alt="Idle Merge Empire banner artwork" class="game-banner" loading="lazy" width="600" height="315">
-              <div class="game-media-overlay"></div>
-            </div>
+            <video class="project-trailer" aria-label="Idle Merge Empire trailer, 15 seconds"
+                   controls playsinline preload="none" width="1280" height="720"
+                   poster="assets/trailers/idle-merge.jpg">
+              <source src="assets/trailers/idle-merge.mp4" type="video/mp4">
+              <a href="assets/trailers/idle-merge.mp4">Watch the Idle Merge Empire trailer</a>
+            </video>
 
             <div class="game-header">
               <div class="game-icon-frame">
@@ -1527,10 +1526,12 @@
 
           <!-- GAME 3: Salvage Forge -->
           <article class="game-card" data-category="idle" id="game-salvage-forge">
-            <div class="game-media">
-              <img src="assets/salvage-forge-banner.jpg" alt="Salvage Forge banner artwork" class="game-banner" loading="lazy" width="600" height="315">
-              <div class="game-media-overlay"></div>
-            </div>
+            <video class="project-trailer" aria-label="Salvage Forge trailer, 15 seconds"
+                   controls playsinline preload="none" width="1280" height="720"
+                   poster="assets/trailers/salvage-forge.jpg">
+              <source src="assets/trailers/salvage-forge.mp4" type="video/mp4">
+              <a href="assets/trailers/salvage-forge.mp4">Watch the Salvage Forge trailer</a>
+            </video>
 
             <div class="game-header">
               <div class="game-icon-frame">
@@ -1586,10 +1587,12 @@
 
           <!-- GAME 4: REPS — Bodyweight + Kettlebell -->
           <article class="game-card" data-category="fitness" id="game-reps">
-            <div class="game-media">
-              <img src="assets/reps-banner.jpg" alt="REPS Bodyweight and Kettlebell artwork" class="game-banner" loading="lazy" width="600" height="315">
-              <div class="game-media-overlay"></div>
-            </div>
+            <video class="project-trailer" aria-label="REPS trailer, 15 seconds"
+                   controls playsinline preload="none" width="1280" height="720"
+                   poster="assets/trailers/reps.jpg">
+              <source src="assets/trailers/reps.mp4" type="video/mp4">
+              <a href="assets/trailers/reps.mp4">Watch the REPS trailer</a>
+            </video>
 
             <div class="game-header">
               <div class="game-icon-frame">
@@ -1665,10 +1668,12 @@
 
           <!-- 1. RoadRageUnity -->
           <article class="game-card" id="project-roadrage-unity">
-            <div class="game-media">
-              <img src="assets/road-rage-unity-banner.jpg" alt="Road Rage Unity preview" class="game-banner" loading="lazy" width="600" height="315">
-              <div class="game-media-overlay"></div>
-            </div>
+            <video class="project-trailer" aria-label="Road Rage: Pursuit trailer, 15 seconds"
+                   controls playsinline preload="none" width="1280" height="720"
+                   poster="assets/trailers/road-rage-unity.jpg">
+              <source src="assets/trailers/road-rage-unity.mp4" type="video/mp4">
+              <a href="assets/trailers/road-rage-unity.mp4">Watch the Road Rage: Pursuit trailer</a>
+            </video>
 
             <div class="game-header">
               <div class="game-icon-frame">
@@ -1716,10 +1721,12 @@
 
           <!-- 2. RestaurantPOS -->
           <article class="game-card" id="project-restaurant-pos">
-            <div class="game-media">
-              <img src="assets/restaurant-pos-banner.jpg" alt="Restaurant POS and Kitchen Display Terminal preview" class="game-banner" loading="lazy" width="600" height="315">
-              <div class="game-media-overlay"></div>
-            </div>
+            <video class="project-trailer" aria-label="Restaurant POS &amp; KDS trailer, 15 seconds"
+                   controls playsinline preload="none" width="1280" height="720"
+                   poster="assets/trailers/restaurant-pos.jpg">
+              <source src="assets/trailers/restaurant-pos.mp4" type="video/mp4">
+              <a href="assets/trailers/restaurant-pos.mp4">Watch the Restaurant POS &amp; KDS trailer</a>
+            </video>
 
             <div class="game-header">
               <div class="game-icon-frame" style="background: radial-gradient(circle, #1a2232, #0d121c); display: flex; align-items: center; justify-content: center;">
@@ -1767,10 +1774,12 @@
 
           <!-- 3. inspection-station -->
           <article class="game-card" id="project-inspection-station">
-            <div class="game-media">
-              <img src="assets/inspection-station-banner.jpg" alt="Inspection Station preview" class="game-banner" loading="lazy" width="600" height="315">
-              <div class="game-media-overlay"></div>
-            </div>
+            <video class="project-trailer" aria-label="Inspection Station trailer, 15 seconds"
+                   controls playsinline preload="none" width="1280" height="720"
+                   poster="assets/trailers/inspection-station.jpg">
+              <source src="assets/trailers/inspection-station.mp4" type="video/mp4">
+              <a href="assets/trailers/inspection-station.mp4">Watch the Inspection Station trailer</a>
+            </video>
 
             <div class="game-header">
               <div class="game-icon-frame" style="background: radial-gradient(circle, #2d1810, #140b08); display: flex; align-items: center; justify-content: center;">
@@ -1818,10 +1827,12 @@
 
           <!-- 4. Substrate -->
           <article class="game-card" id="project-substrate">
-            <div class="game-media">
-              <img src="assets/substrate-banner.jpg" alt="Substrate Atmospheric 3D Thriller preview" class="game-banner" loading="lazy" width="600" height="315">
-              <div class="game-media-overlay"></div>
-            </div>
+            <video class="project-trailer" aria-label="Substrate trailer, 15 seconds"
+                   controls playsinline preload="none" width="1280" height="720"
+                   poster="assets/trailers/substrate.jpg">
+              <source src="assets/trailers/substrate.mp4" type="video/mp4">
+              <a href="assets/trailers/substrate.mp4">Watch the Substrate trailer</a>
+            </video>
 
             <div class="game-header">
               <div class="game-icon-frame" style="background: radial-gradient(circle, #0e2a22, #06120e); display: flex; align-items: center; justify-content: center;">
@@ -1887,6 +1898,15 @@
           <p class="section-desc">
             Scripted, voiced, edited, and delivered ready to post — TikTok, Instagram Reels, and YouTube Shorts. You run your business; we keep it prominent on every feed.
           </p>
+        </div>
+
+        <div class="media-trailer">
+            <video class="project-trailer" aria-label="Surenler Media trailer, 15 seconds"
+                   controls playsinline preload="none" width="1280" height="720"
+                   poster="assets/trailers/surenler-media.jpg">
+              <source src="assets/trailers/surenler-media.mp4" type="video/mp4">
+              <a href="assets/trailers/surenler-media.mp4">Watch the Surenler Media trailer</a>
+            </video>
         </div>
 
         <!-- Video Portfolio Grid -->
@@ -2218,6 +2238,15 @@
 
     // Category Filtering
     const filterBtns = document.querySelectorAll('#games .filter-btn');
+    const players = document.querySelectorAll('video');
+    players.forEach(player => {
+      player.addEventListener('play', () => {
+        players.forEach(other => {
+          if (other !== player && !other.paused) other.pause();
+        });
+      });
+    });
+
     const gameCards = document.querySelectorAll('#games .game-card');
 
     filterBtns.forEach(btn => {
@@ -2231,6 +2260,7 @@
           if (filter === 'all' || category === filter) {
             card.style.display = 'flex';
           } else {
+            card.querySelector('video')?.pause();
             card.style.display = 'none';
           }
         });
