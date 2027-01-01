@@ -459,11 +459,10 @@
       background: #060a11;
     }
 
-    .media-trailer {
-      max-width: 840px;
-      margin: 0 auto 36px;
-      border-radius: 16px;
-      overflow: hidden;
+    .project-trailer.portrait-preview {
+      aspect-ratio: auto;
+      height: clamp(340px, 54vh, 490px);
+      object-fit: contain;
     }
 
     .game-card, #media, #studio-reel {
@@ -1396,9 +1395,9 @@
           <article class="game-card" data-category="racing" id="game-road-rage">
             <video class="project-trailer" aria-label="Road Rage: Endless Chase trailer, 15 seconds"
                    controls playsinline preload="none" width="1280" height="720"
-                   poster="assets/trailers/road-rage.jpg">
-              <source src="assets/trailers/road-rage.mp4" type="video/mp4">
-              <a href="assets/trailers/road-rage.mp4">Watch the Road Rage: Endless Chase trailer</a>
+                   poster="assets/trailers/road-rage.jpg?v=live1">
+              <source src="assets/trailers/road-rage.mp4?v=live1" type="video/mp4">
+              <a href="assets/trailers/road-rage.mp4?v=live1">Watch the Road Rage: Endless Chase trailer</a>
             </video>
 
             <div class="game-header">
@@ -1465,11 +1464,11 @@
 
           <!-- GAME 2: Idle Merge Empire -->
           <article class="game-card" data-category="idle" id="game-idle-merge">
-            <video class="project-trailer" aria-label="Idle Merge Empire trailer, 15 seconds"
-                   controls playsinline preload="none" width="1280" height="720"
-                   poster="assets/trailers/idle-merge.jpg">
-              <source src="assets/trailers/idle-merge.mp4" type="video/mp4">
-              <a href="assets/trailers/idle-merge.mp4">Watch the Idle Merge Empire trailer</a>
+            <video class="project-trailer portrait-preview" aria-label="Idle Merge Empire trailer, 15 seconds"
+                   controls playsinline preload="none" width="540" height="960"
+                   poster="assets/trailers/idle-merge.jpg?v=live1">
+              <source src="assets/trailers/idle-merge.mp4?v=live1" type="video/mp4">
+              <a href="assets/trailers/idle-merge.mp4?v=live1">Watch the Idle Merge Empire trailer</a>
             </video>
 
             <div class="game-header">
@@ -1526,11 +1525,11 @@
 
           <!-- GAME 3: Salvage Forge -->
           <article class="game-card" data-category="idle" id="game-salvage-forge">
-            <video class="project-trailer" aria-label="Salvage Forge trailer, 15 seconds"
-                   controls playsinline preload="none" width="1280" height="720"
-                   poster="assets/trailers/salvage-forge.jpg">
-              <source src="assets/trailers/salvage-forge.mp4" type="video/mp4">
-              <a href="assets/trailers/salvage-forge.mp4">Watch the Salvage Forge trailer</a>
+            <video class="project-trailer portrait-preview" aria-label="Salvage Forge trailer, 15 seconds"
+                   controls playsinline preload="none" width="540" height="960"
+                   poster="assets/trailers/salvage-forge.jpg?v=live1">
+              <source src="assets/trailers/salvage-forge.mp4?v=live1" type="video/mp4">
+              <a href="assets/trailers/salvage-forge.mp4?v=live1">Watch the Salvage Forge trailer</a>
             </video>
 
             <div class="game-header">
@@ -1587,11 +1586,11 @@
 
           <!-- GAME 4: REPS — Bodyweight + Kettlebell -->
           <article class="game-card" data-category="fitness" id="game-reps">
-            <video class="project-trailer" aria-label="REPS trailer, 15 seconds"
-                   controls playsinline preload="none" width="1280" height="720"
-                   poster="assets/trailers/reps.jpg">
-              <source src="assets/trailers/reps.mp4" type="video/mp4">
-              <a href="assets/trailers/reps.mp4">Watch the REPS trailer</a>
+            <video class="project-trailer portrait-preview" aria-label="REPS trailer, 15 seconds"
+                   controls playsinline preload="none" width="540" height="960"
+                   poster="assets/trailers/reps.jpg?v=live1">
+              <source src="assets/trailers/reps.mp4?v=live1" type="video/mp4">
+              <a href="assets/trailers/reps.mp4?v=live1">Watch the REPS trailer</a>
             </video>
 
             <div class="game-header">
@@ -1670,9 +1669,9 @@
           <article class="game-card" id="project-roadrage-unity">
             <video class="project-trailer" aria-label="Road Rage: Pursuit trailer, 15 seconds"
                    controls playsinline preload="none" width="1280" height="720"
-                   poster="assets/trailers/road-rage-unity.jpg">
-              <source src="assets/trailers/road-rage-unity.mp4" type="video/mp4">
-              <a href="assets/trailers/road-rage-unity.mp4">Watch the Road Rage: Pursuit trailer</a>
+                   poster="assets/trailers/road-rage-unity.jpg?v=live1">
+              <source src="assets/trailers/road-rage-unity.mp4?v=live1" type="video/mp4">
+              <a href="assets/trailers/road-rage-unity.mp4?v=live1">Watch the Road Rage: Pursuit trailer</a>
             </video>
 
             <div class="game-header">
@@ -1723,9 +1722,9 @@
           <article class="game-card" id="project-restaurant-pos">
             <video class="project-trailer" aria-label="Restaurant POS &amp; KDS trailer, 15 seconds"
                    controls playsinline preload="none" width="1280" height="720"
-                   poster="assets/trailers/restaurant-pos.jpg">
-              <source src="assets/trailers/restaurant-pos.mp4" type="video/mp4">
-              <a href="assets/trailers/restaurant-pos.mp4">Watch the Restaurant POS &amp; KDS trailer</a>
+                   poster="assets/trailers/restaurant-pos.jpg?v=live1">
+              <source src="assets/trailers/restaurant-pos.mp4?v=live1" type="video/mp4">
+              <a href="assets/trailers/restaurant-pos.mp4?v=live1">Watch the Restaurant POS &amp; KDS trailer</a>
             </video>
 
             <div class="game-header">
@@ -1776,9 +1775,9 @@
           <article class="game-card" id="project-inspection-station">
             <video class="project-trailer" aria-label="Inspection Station trailer, 15 seconds"
                    controls playsinline preload="none" width="1280" height="720"
-                   poster="assets/trailers/inspection-station.jpg">
-              <source src="assets/trailers/inspection-station.mp4" type="video/mp4">
-              <a href="assets/trailers/inspection-station.mp4">Watch the Inspection Station trailer</a>
+                   poster="assets/trailers/inspection-station.jpg?v=live1">
+              <source src="assets/trailers/inspection-station.mp4?v=live1" type="video/mp4">
+              <a href="assets/trailers/inspection-station.mp4?v=live1">Watch the Inspection Station trailer</a>
             </video>
 
             <div class="game-header">
@@ -1829,9 +1828,9 @@
           <article class="game-card" id="project-substrate">
             <video class="project-trailer" aria-label="Substrate trailer, 15 seconds"
                    controls playsinline preload="none" width="1280" height="720"
-                   poster="assets/trailers/substrate.jpg">
-              <source src="assets/trailers/substrate.mp4" type="video/mp4">
-              <a href="assets/trailers/substrate.mp4">Watch the Substrate trailer</a>
+                   poster="assets/trailers/substrate.jpg?v=live1">
+              <source src="assets/trailers/substrate.mp4?v=live1" type="video/mp4">
+              <a href="assets/trailers/substrate.mp4?v=live1">Watch the Substrate trailer</a>
             </video>
 
             <div class="game-header">
@@ -1898,15 +1897,6 @@
           <p class="section-desc">
             Scripted, voiced, edited, and delivered ready to post — TikTok, Instagram Reels, and YouTube Shorts. You run your business; we keep it prominent on every feed.
           </p>
-        </div>
-
-        <div class="media-trailer">
-            <video class="project-trailer" aria-label="Surenler Media trailer, 15 seconds"
-                   controls playsinline preload="none" width="1280" height="720"
-                   poster="assets/trailers/surenler-media.jpg">
-              <source src="assets/trailers/surenler-media.mp4" type="video/mp4">
-              <a href="assets/trailers/surenler-media.mp4">Watch the Surenler Media trailer</a>
-            </video>
         </div>
 
         <!-- Video Portfolio Grid -->
