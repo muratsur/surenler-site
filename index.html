@@ -465,6 +465,34 @@
       object-fit: contain;
     }
 
+    .tour-jump:not([hidden]) {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: #0b101a;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .tour-jump span {
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .tour-jump select {
+      flex: 1;
+      min-width: 0;
+      min-height: 42px;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font: inherit;
+      font-size: .91rem;
+      cursor: pointer;
+    }
+    .tour-jump select:focus-visible { outline: 2px solid var(--accent); }
     .game-card, #media, #studio-reel {
       scroll-margin-top: 96px;
     }
@@ -1393,12 +1421,31 @@
 
           <!-- GAME 1: Road Rage: Endless Chase -->
           <article class="game-card" data-category="racing" id="game-road-rage">
-            <video class="project-trailer" aria-label="Road Rage: Endless Chase trailer, 15 seconds"
+            <video class="project-trailer" aria-label="Road Rage: Endless Chase trailer, 78 seconds"
                    controls playsinline preload="none" width="1280" height="720"
-                   poster="assets/trailers/road-rage.jpg?v=live1">
-              <source src="assets/trailers/road-rage.mp4?v=live1" type="video/mp4">
-              <a href="assets/trailers/road-rage.mp4?v=live1">Watch the Road Rage: Endless Chase trailer</a>
+                   poster="assets/trailers/road-rage.jpg?v=tour2">
+              <source src="assets/trailers/road-rage.mp4?v=tour2" type="video/mp4">
+              <a href="assets/trailers/road-rage.mp4?v=tour2">Watch the Road Rage: Endless Chase trailer</a>
             </video>
+            <div class="tour-jump" hidden>
+              <span>1:18</span>
+              <select aria-label="Jump to a chapter in Endless Chase">
+                <option value="">Explore 13 drives</option>
+                <option value="0">0:00 · Synthwave</option>
+                <option value="6">0:06 · Red Canyon</option>
+                <option value="12">0:12 · Marmara Coast</option>
+                <option value="18">0:18 · Taksim · Shopfronts</option>
+                <option value="24">0:24 · Bosphorus · Waterfront</option>
+                <option value="30">0:30 · Taksim Square</option>
+                <option value="36">0:36 · Marine Drive</option>
+                <option value="42">0:42 · Cargo Docks</option>
+                <option value="48">0:48 · Sunset Coast</option>
+                <option value="54">0:54 · Ashlands</option>
+                <option value="60">1:00 · Greenwood</option>
+                <option value="66">1:06 · Downtown</option>
+                <option value="72">1:12 · Alpine Pass</option>
+              </select>
+            </div>
 
             <div class="game-header">
               <div class="game-icon-frame">
@@ -1464,12 +1511,23 @@
 
           <!-- GAME 2: Idle Merge Empire -->
           <article class="game-card" data-category="idle" id="game-idle-merge">
-            <video class="project-trailer portrait-preview" aria-label="Idle Merge Empire trailer, 15 seconds"
-                   controls playsinline preload="none" width="540" height="960"
-                   poster="assets/trailers/idle-merge.jpg?v=live1">
-              <source src="assets/trailers/idle-merge.mp4?v=live1" type="video/mp4">
-              <a href="assets/trailers/idle-merge.mp4?v=live1">Watch the Idle Merge Empire trailer</a>
+            <video class="project-trailer portrait-preview" aria-label="Idle Merge Empire trailer, 30 seconds"
+                   controls playsinline preload="none" width="540" height="1104"
+                   poster="assets/trailers/idle-merge.jpg?v=tour2">
+              <source src="assets/trailers/idle-merge.mp4?v=tour2" type="video/mp4">
+              <a href="assets/trailers/idle-merge.mp4?v=tour2">Watch the Idle Merge Empire trailer</a>
             </video>
+            <div class="tour-jump" hidden>
+              <span>0:30</span>
+              <select aria-label="Jump to a chapter in Idle Merge Empire">
+                <option value="">Explore 5 realms</option>
+                <option value="0">0:00 · Jewel Cavern</option>
+                <option value="6">0:06 · Molten Forge</option>
+                <option value="12">0:12 · Verdant Grove</option>
+                <option value="18">0:18 · Amethyst Deep</option>
+                <option value="24">0:24 · Celestial Void</option>
+              </select>
+            </div>
 
             <div class="game-header">
               <div class="game-icon-frame">
@@ -1525,12 +1583,25 @@
 
           <!-- GAME 3: Salvage Forge -->
           <article class="game-card" data-category="idle" id="game-salvage-forge">
-            <video class="project-trailer portrait-preview" aria-label="Salvage Forge trailer, 15 seconds"
-                   controls playsinline preload="none" width="540" height="960"
-                   poster="assets/trailers/salvage-forge.jpg?v=live1">
-              <source src="assets/trailers/salvage-forge.mp4?v=live1" type="video/mp4">
-              <a href="assets/trailers/salvage-forge.mp4?v=live1">Watch the Salvage Forge trailer</a>
+            <video class="project-trailer portrait-preview" aria-label="Salvage Forge trailer, 42 seconds"
+                   controls playsinline preload="none" width="540" height="1104"
+                   poster="assets/trailers/salvage-forge.jpg?v=tour2">
+              <source src="assets/trailers/salvage-forge.mp4?v=tour2" type="video/mp4">
+              <a href="assets/trailers/salvage-forge.mp4?v=tour2">Watch the Salvage Forge trailer</a>
             </video>
+            <div class="tour-jump" hidden>
+              <span>0:42</span>
+              <select aria-label="Jump to a chapter in Salvage Forge">
+                <option value="">Explore 7 stages</option>
+                <option value="0">0:00 · The Scrapyard</option>
+                <option value="6">0:06 · The Mechanic’s Bay</option>
+                <option value="12">0:12 · The Engine Works</option>
+                <option value="18">0:18 · The Reactor</option>
+                <option value="24">0:24 · The Nexus</option>
+                <option value="30">0:30 · The Quantum Rift</option>
+                <option value="36">0:36 · The Celestial Forge</option>
+              </select>
+            </div>
 
             <div class="game-header">
               <div class="game-icon-frame">
@@ -1667,12 +1738,42 @@
 
           <!-- 1. RoadRageUnity -->
           <article class="game-card" id="project-roadrage-unity">
-            <video class="project-trailer" aria-label="Road Rage: Pursuit trailer, 15 seconds"
+            <video class="project-trailer" aria-label="Road Rage: Pursuit trailer, 144 seconds"
                    controls playsinline preload="none" width="1280" height="720"
-                   poster="assets/trailers/road-rage-unity.jpg?v=live1">
-              <source src="assets/trailers/road-rage-unity.mp4?v=live1" type="video/mp4">
-              <a href="assets/trailers/road-rage-unity.mp4?v=live1">Watch the Road Rage: Pursuit trailer</a>
+                   poster="assets/trailers/road-rage-unity.jpg?v=tour2">
+              <source src="assets/trailers/road-rage-unity.mp4?v=tour2" type="video/mp4">
+              <a href="assets/trailers/road-rage-unity.mp4?v=tour2">Watch the Road Rage: Pursuit trailer</a>
             </video>
+            <div class="tour-jump" hidden>
+              <span>2:24</span>
+              <select aria-label="Jump to a chapter in Pursuit">
+                <option value="">Explore 24 routes</option>
+                <option value="0">0:00 · Greenwood</option>
+                <option value="6">0:06 · Snow Station</option>
+                <option value="12">0:12 · Sewer Tunnel</option>
+                <option value="18">0:18 · Tire District</option>
+                <option value="24">0:24 · Alien Biomass</option>
+                <option value="30">0:30 · Red Canyon</option>
+                <option value="36">0:36 · Hong Kong</option>
+                <option value="42">0:42 · Manhattan</option>
+                <option value="48">0:48 · Hollywood Hills</option>
+                <option value="54">0:54 · Mosel Valley</option>
+                <option value="60">1:00 · Iceland Coast</option>
+                <option value="66">1:06 · Big Sur</option>
+                <option value="72">1:12 · Sea to Sky</option>
+                <option value="78">1:18 · Amalfi Coast</option>
+                <option value="84">1:24 · Great Ocean Road</option>
+                <option value="90">1:30 · Transfagarasan</option>
+                <option value="96">1:36 · FDR Drive</option>
+                <option value="102">1:42 · Million Dollar Highway</option>
+                <option value="108">1:48 · Detroit 8 Mile</option>
+                <option value="114">1:54 · Camden Broadway</option>
+                <option value="120">2:00 · St. Louis Grand</option>
+                <option value="126">2:06 · Baltimore East</option>
+                <option value="132">2:12 · South Chicago</option>
+                <option value="138">2:18 · Philadelphia Kensington</option>
+              </select>
+            </div>
 
             <div class="game-header">
               <div class="game-icon-frame">
@@ -1773,12 +1874,23 @@
 
           <!-- 3. inspection-station -->
           <article class="game-card" id="project-inspection-station">
-            <video class="project-trailer" aria-label="Inspection Station trailer, 15 seconds"
+            <video class="project-trailer" aria-label="Inspection Station trailer, 30 seconds"
                    controls playsinline preload="none" width="1280" height="720"
-                   poster="assets/trailers/inspection-station.jpg?v=live1">
-              <source src="assets/trailers/inspection-station.mp4?v=live1" type="video/mp4">
-              <a href="assets/trailers/inspection-station.mp4?v=live1">Watch the Inspection Station trailer</a>
+                   poster="assets/trailers/inspection-station.jpg?v=tour2">
+              <source src="assets/trailers/inspection-station.mp4?v=tour2" type="video/mp4">
+              <a href="assets/trailers/inspection-station.mp4?v=tour2">Watch the Inspection Station trailer</a>
             </video>
+            <div class="tour-jump" hidden>
+              <span>0:30</span>
+              <select aria-label="Jump to a chapter in Inspection Station">
+                <option value="">Explore 5 scenes</option>
+                <option value="0">0:00 · Arrival</option>
+                <option value="6">0:06 · Front check</option>
+                <option value="12">0:12 · Wheel inspection</option>
+                <option value="18">0:18 · Rear quarter</option>
+                <option value="24">0:24 · Rear check</option>
+              </select>
+            </div>
 
             <div class="game-header">
               <div class="game-icon-frame" style="background: radial-gradient(circle, #2d1810, #140b08); display: flex; align-items: center; justify-content: center;">
@@ -1826,12 +1938,29 @@
 
           <!-- 4. Substrate -->
           <article class="game-card" id="project-substrate">
-            <video class="project-trailer" aria-label="Substrate trailer, 15 seconds"
+            <video class="project-trailer" aria-label="Substrate trailer, 66 seconds"
                    controls playsinline preload="none" width="1280" height="720"
-                   poster="assets/trailers/substrate.jpg?v=live1">
-              <source src="assets/trailers/substrate.mp4?v=live1" type="video/mp4">
-              <a href="assets/trailers/substrate.mp4?v=live1">Watch the Substrate trailer</a>
+                   poster="assets/trailers/substrate.jpg?v=tour2">
+              <source src="assets/trailers/substrate.mp4?v=tour2" type="video/mp4">
+              <a href="assets/trailers/substrate.mp4?v=tour2">Watch the Substrate trailer</a>
             </video>
+            <div class="tour-jump" hidden>
+              <span>1:06</span>
+              <select aria-label="Jump to a chapter in Substrate">
+                <option value="">Explore 11 locations</option>
+                <option value="0">0:00 · Sector A · The Dome</option>
+                <option value="6">0:06 · Sector A · Generator</option>
+                <option value="12">0:12 · Canal · C-01</option>
+                <option value="18">0:18 · Canal · C-02</option>
+                <option value="24">0:24 · Canal · C-03</option>
+                <option value="30">0:30 · Canal · C-04</option>
+                <option value="36">0:36 · Canal · C-05</option>
+                <option value="42">0:42 · Sector B · Transit</option>
+                <option value="48">0:48 · Transit · B-02</option>
+                <option value="54">0:54 · Sector D</option>
+                <option value="60">1:00 · Sector D · Terminal</option>
+              </select>
+            </div>
 
             <div class="game-header">
               <div class="game-icon-frame" style="background: radial-gradient(circle, #0e2a22, #06120e); display: flex; align-items: center; justify-content: center;">
@@ -2224,6 +2353,23 @@
       if (!isInDialog) {
         modal.close();
       }
+    });
+
+    document.querySelectorAll('.tour-jump').forEach(bar => {
+      const video = bar.previousElementSibling;
+      const choice = bar.querySelector('select');
+      bar.hidden = false;
+      choice.addEventListener('change', () => {
+        if (choice.value === '') return;
+        const target = Number(choice.value);
+        if (video.readyState === 0) {
+          video.addEventListener('loadedmetadata', () => { video.currentTime = target; }, { once: true });
+        } else {
+          video.currentTime = target;
+        }
+        video.play().catch(() => { /* Native controls remain available. */ });
+        choice.selectedIndex = 0;
+      });
     });
 
     // Category Filtering
