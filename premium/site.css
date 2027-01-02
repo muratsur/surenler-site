@@ -78,7 +78,7 @@ h3 svg{transform:rotate(-45deg);color:var(--muted)}
 iframe{aspect-ratio:16/9;width:100%;border:none;border-radius:10px;margin-bottom:10px;background:#151920}
 #about{align-items:center;gap:6vw}
 #about h2{margin:22px 0}
-#contact a{display:inline-block;color:var(--accent);font-size:clamp(18px,1.6vw,29px);margin-top:8px}
+#contact>a{display:inline-block;color:var(--accent);font-size:clamp(18px,1.6vw,29px);margin-top:8px}
 footer{border-top:1px solid var(--rule);padding:34px 0 42px;gap:22px;flex-wrap:wrap;color:var(--muted);font-size:12px}
 footer .brand{margin-right:auto;color:white}
 body:has(dialog[open]){overflow:hidden}
@@ -146,4 +146,20 @@ video+select[hidden]+p{margin-top:16px}
 @media(max-width:850px){
  .media-intro{grid-template-columns:1fr;gap:28px;margin-bottom:32px}
  .media-intro .lead{margin-bottom:20px}
+}
+
+.socials{display:flex;align-items:center;gap:4px}
+.socials a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:40px;min-height:44px;border-radius:7px}
+.socials a:is(:hover,:focus-visible){color:var(--accent);background:#ff702c12}
+.socials svg{width:21px;height:21px}
+nav .socials{border-left:1px solid var(--rule);padding-left:12px}
+nav .socials span{display:none}
+#contact .socials{margin-top:18px;gap:12px}
+#contact .socials a{border:1px solid #ffffff40;padding:0 16px;font-size:14px;font-weight:700}
+#contact .socials a:is(:hover,:focus-visible){border-color:var(--accent)}
+@media(min-width:851px) and (max-width:1000px){nav{gap:14px}nav .socials{padding-left:4px;gap:0}}
+@media(max-width:850px){
+  nav .socials{border-left:0;border-top:1px solid var(--rule);padding:8px 0 0;margin-top:8px;gap:24px}
+  nav .socials span{display:inline}
+  nav.show{max-height:calc(100dvh - 67px);overflow-y:auto}
 }
