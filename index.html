@@ -3,8 +3,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Surenler LLC — Independent Games, Apps &amp; Media</title>
 <meta name="description" content="Discover games, apps and video production from Surenler LLC. Watch real gameplay, explore every biome and see our apps in action.">
-<link rel="preload" href="premium/chase.webp" as="image">
-<link rel="stylesheet" href="premium/site.css?v=social1">
+<link rel="preload" href="assets/studio-reel.jpg?v=all8" as="image">
+<link rel="stylesheet" href="premium/site.css?v=studiohero1">
   <meta name="author" content="Murat Surenler">
 
   <!-- Open Graph / Social Meta -->
@@ -121,18 +121,26 @@
 <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
 </div></header>
 <main id="home">
-<section class="hero" aria-label="Featured games">
-<div class="art"></div>
-<div class="wrap stage"><div class="copy" aria-live="polite">
-<div class="eyebrow">Featured game</div>
-<h1><span>Road Rage</span><em>Endless Chase</em></h1>
-<p id="intro"></p>
-<div class="actions"><button class="primary" id="watch"><svg><use href="#p"/></svg>Watch trailer</button><button id="details">Game details <svg><use href="#arrow"/></svg></button></div>
-</div>
-<div class="controls"><button aria-label="Previous game" id="prev"><svg><use href="#arrow"/></svg></button><button aria-label="Next game" id="next"><svg><use href="#arrow"/></svg></button>
-<b id="number">01</b><div class="steps"></div><span>03</span></div>
-<a class="down" href="#games">Explore games <svg><use href="#arrow"/></svg></a>
-</div></section>
+<section class="hero" aria-labelledby="studio-name">
+  <div class="wrap">
+    <div class="showcase">
+      <div>
+        <div class="eyebrow">Games / Apps / Video production</div>
+        <h1 id="studio-name">Surenler <span>LLC</span></h1>
+        <p>See all six games in action, train with REPS and follow a dinner order from table to kitchen in Restaurant POS &amp; KDS.</p>
+        <div class="hero-actions">
+          <a class="primary" id="watch" href="#studio-reel"><svg aria-hidden="true"><use href="#p"/></svg>Watch studio reel <span>8:11</span></a>
+          <a href="#games">Explore projects <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <a class="studio-poster" href="#studio-reel" aria-label="Play the Surenler LLC studio reel, 8 minutes 11 seconds">
+        <img src="assets/studio-reel.jpg?v=all8" fetchpriority="high" width="1600" height="900" alt=""/>
+        <span><svg aria-hidden="true"><use href="#p"/></svg></span>
+      </a>
+    </div>
+    <div class="chapters" role="group" aria-label="Jump to a project in the studio reel"></div>
+  </div>
+</section>
 <section class="wrap collection" id="games"><div class="heading"><h2>Our games</h2><div class="filters" aria-label="Filter games"><button aria-pressed="true">All games</button><button aria-pressed="false">Released</button><button aria-pressed="false" id="coming-soon">In development</button></div></div>
 <div class="grid"></div></section>
 <section class="wrap collection" id="apps"><div class="heading"><h2>Apps</h2></div><div class="grid"></div></section>
@@ -170,38 +178,40 @@ const projects=[{"id": "game-road-rage", "name": "Road Rage: Endless Chase", "ge
 projects.push({id:'surenler-media',name:'Surenler Media',genre:'Video production',platform:'Short form',length:'0:15',url:'assets/trailers/surenler-media.mp4',poster:'assets/trailers/surenler-media.jpg?v=cinema1',opts:[],links:[],desc:'Get a free sample video for your business.'});
 const el=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
 const play='<svg aria-hidden="true"><use href="#p"/></svg>';
-const slides=[['chase','Road Rage','Endless Chase'],['empire','Idle Merge','Empire'],['forge','Salvage','Forge']];
-let index=0;
-slides.forEach((s,i)=>{const b=document.createElement('button');b.ariaLabel=projects[i].name;b.onclick=()=>slide(i);el('.steps').append(b)});
-function slide(i){
- index=(i+3)%3;
- const [image,title,sub]=slides[index];
- el('.art').style.backgroundImage='url(premium/'+image+'.webp)';
- el('h1 span').textContent=title;el('h1 em').textContent=sub;
- el('#intro').textContent=projects[index].desc;el('#number').textContent='0'+(index+1);
- all('.steps button').forEach((b,j)=>b.setAttribute('aria-pressed',j===index));
+const studio=projects.find(d=>d.id==='studio-reel');
+const chapterStarts=new Map();
+let chapterIndex=0;
+for(const i of [0,1,2,4,5,6,7,3]){
+ const project=projects[i], seconds=studio.opts[chapterIndex][0];
+ chapterStarts.set(chapterIndex,i);
+ chapterIndex+=project.opts.length;
+ const button=document.createElement('button');
+ const time=document.createElement('span');
+ time.textContent=timestamp(seconds);
+ button.append(time,project.name);
+ button.title='Play '+project.name+' in the studio reel';
+ button.onclick=()=>openProject(projects.indexOf(studio),true,seconds);
+ el('.chapters').append(button);
 }
-slide(0);el('#prev').onclick=()=>slide(index-1);el('#next').onclick=()=>slide(index+1);
-let startX;el('.hero').ontouchstart=e=>startX=e.touches[0].clientX;el('.hero').ontouchend=e=>{let dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>65)slide(index-Math.sign(dx))};
+function timestamp(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
 const dlg=el('dialog'),v=el('video'),sel=el('select');
 const highlights=[
  ['Campaign, Endless Chase and Free Roam','Upgrade engine power, armor and nitro in the garage','iOS 14+ and Android 7+'],
  ['Combine relics to earn gold, even offline','Unlock permanent upgrades through Ascension','iOS 15+'],
  ['Merge parts and automate production','Prestige to increase income across seven stages','iOS 15+']
 ];
-function openProject(i,autoplay){
+function openProject(i,autoplay,start=0){
  const d=projects[i];
  el('#title').textContent=d.name;
  el('dialog small').textContent=[d.genre,d.platform,d.length].join('   /   ');
  el('dialog p').textContent=d.desc;
  el('.extras').replaceChildren(...(highlights[i]||[]).map(x=>{const li=document.createElement('li');li.textContent=x;return li}));
- v.poster=d.poster;v.src=d.url;v.ariaLabel=d.name+' trailer';
+ v.onloadedmetadata=null;v.poster=d.poster;v.src=d.url;if(start)v.currentTime=start;v.ariaLabel=d.name+' trailer';
  sel.hidden=!d.opts.length;sel.replaceChildren(new Option('Explore '+d.opts.length+' chapters',''));
- let group=sel;const starts=new Map();let offset=0;
- for(const k of [0,1,2,4,5,6,7,3]){starts.set(offset,k);offset+=projects[k].opts.length}
+ let group=sel;
  d.opts.forEach(([t,l],j)=>{
- if(i===8){const ix=starts.get(j);if(ix!==undefined){group=document.createElement('optgroup');group.label=projects[ix].name;sel.append(group)}}
- group.append(new Option(Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')+'  ·  '+l,t))
+ if(d===studio){const ix=chapterStarts.get(j);if(ix!==undefined){group=document.createElement('optgroup');group.label=projects[ix].name;sel.append(group)}}
+ group.append(new Option(timestamp(t)+'  ·  '+l,t))
  });
  const links=el('.links');links.replaceChildren();
  d.links.forEach(u=>{const a=document.createElement('a');a.className='primary';a.href=u;a.textContent=(u.includes('apple.com')?'App Store':u.includes('google.com')?'Google Play':'REPS website')+' ↗';links.append(a)});
@@ -210,7 +220,6 @@ function openProject(i,autoplay){
 sel.onchange=()=>{if(sel.value==='')return;const time=Number(sel.value);if(!v.readyState)v.onloadedmetadata=()=>{v.currentTime=time;v.onloadedmetadata=null};else v.currentTime=time;v.play().catch(()=>{});sel.selectedIndex=0};
 el('.close').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 dlg.onclose=()=>{v.pause();v.onloadedmetadata=null;v.removeAttribute('src');v.load();if(projects.some(x=>'#'+x.id===location.hash))history.replaceState(null,'',location.pathname+location.search)};
-el('#watch').onclick=()=>openProject(index,true);el('#details').onclick=()=>openProject(index,false);
 projects.slice(0,8).forEach((d,i)=>{
  const article=document.createElement('article');article.id=d.id;
  article.innerHTML='<button class="card" aria-label="View '+d.name+'"><div class="cover"><img loading="lazy" alt="" src="'+d.art+'"><span>'+play+d.length+'</span></div><div class="meta">'+d.genre+' &nbsp; / &nbsp; '+(i===7||i>=3&&i<=5?'In development':d.platform)+'</div><h3>'+d.name+'<svg><use href="#arrow"/></svg></h3></button>';
@@ -222,7 +231,7 @@ all('.filters button').forEach((b,i)=>b.onclick=()=>filter(i));
 function menu(show){el('.menu').setAttribute('aria-expanded',show);el('nav').classList.toggle('show',show)}
 el('.menu').onclick=()=>menu(!el('nav').classList.contains('show'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
-all('a').forEach(a=>a.onclick=e=>{menu(false);if(a.classList.contains('media-reel')){e.preventDefault();openProject(9,true)}if(a.hash==='#studio-reel'){e.preventDefault();openProject(8,true)}if(a.hash==='#games')filter(0)});
+all('a').forEach(a=>a.onclick=e=>{menu(false);if(a.classList.contains('media-reel')){e.preventDefault();openProject(9,true)}if(a.hash==='#studio-reel'){e.preventDefault();openProject(projects.indexOf(studio),true)}if(a.hash==='#games')filter(0)});
 function route(){const i=projects.findIndex(d=>'#'+d.id===location.hash);if(i>=0&&!dlg.open)openProject(i,false);if(location.hash==='#coming-soon')filter(2)}
 window.addEventListener('hashchange',route);route();
 </script></body></html>
